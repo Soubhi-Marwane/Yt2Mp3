@@ -1,4 +1,4 @@
-# yt2mp3
+# Yt2Mp3
 
 One Python file that turns a list of YouTube links into tagged 192 kbps MP3 files in `downloads/`.
 
@@ -10,56 +10,6 @@ One Python file that turns a list of YouTube links into tagged 192 kbps MP3 file
 ![Build](https://img.shields.io/badge/build-no%20ci%20configured-lightgrey?style=flat-square)
 
 `[SINGLE FILE]` `[NO CONFIG]` `[BATCH]` `[RETRY ON 403]`
-
-## Terminal preview
-
-![Terminal demo](docs/yt2mp3-demo.gif)
-
-```console
-$ py yt2mp3.py https://youtu.be/abc123 https://youtu.be/def456
-
-+-- YT -> MP3 ----------------------------+
-|    Mode  Batch - 2 videos              |
-|  Output  downloads/ - 192 kbps MP3     |
-|    Stop  Ctrl+C                        |
-+---------------- audio downloader ------+
-
-Tip: run "py yt2mp3.py --help" for options.
-[1/2] https://youtu.be/abc123
- Downloading    [####################--------]  62%  2.4 MB  1.8 MB/s  0:01
- Saved  downloads\Track one.mp3  4.1 MB
-[2/2] https://youtu.be/def456
- Saved  downloads\Track two.mp3  3.7 MB
-
-+-- Summary -----------------------------+
-|  ok 2 saved   x 0 failed               |
-|  Total size 7.8 MB                     |
-+----------------------------------------+
-
-  #  Saved file                      Size
-  1  downloads\Track one.mp3         4.1 MB
-  2  downloads\Track two.mp3         3.7 MB
-
-Files are in C:\path\to\folder\downloads
-```
-
-The box borders render as rounded lines in a colour terminal, and as plain ASCII in a
-narrow or `NO_COLOR` terminal. The progress bar redraws on one line.
-
-### How to record the demo
-
-The GIF above is a placeholder until you add it. Record a real run with
-[VHS](https://github.com/charmbracelet/vhs) or
-[asciinema](https://asciinema.org/), then save the result as `docs/yt2mp3-demo.gif`
-(or `docs/yt2mp3-demo.svg` and change the link).
-
-```bash
-# vhs: write docs/yt2mp3-demo.tape with Output docs/yt2mp3-demo.gif, then
-vhs docs/yt2mp3-demo.tape
-```
-
-Use a public, non-copyrighted test video. Do not record cookies, account names or
-private links.
 
 ## Overview
 
@@ -274,24 +224,24 @@ is only for a quick single download; a batch needs the arguments.
 
 ## CLI reference
 
-| Flag | Type | Default | Behaviour |
-| :--- | :--- | :--- | :--- |
-| `URL` (positional) | one or more strings | none | Links to download. Quotes are optional. Duplicates are dropped unless `--allow-duplicates` is set. A run with no URL prints the usage panel and exits with code 1. |
-| `--cookies-from-browser BROWSER` | string | none | Read cookies from a browser profile: `firefox`, `brave`, `chrome`, `edge`, `chromium`, `opera`, `safari`, `vivaldi`, `whale`. Needs a closed browser on Chromium-based builds, or use `--cookies`. |
-| `--cookies FILE` | path | none | Use a Netscape-format `cookies.txt`. It wins over `--cookies-from-browser` when both are given. |
-| `--js-runtimes RUNTIME[:PATH]` | string, repeatable | auto-detect `deno`, then `node` | Name the JS runtime for YouTube challenge solving. `node:C:\path\node.exe` sets an explicit binary. No detection and no flag prints a tip and continues. |
-| `--remote-components COMPONENT` | string, repeatable | none | Pass a yt-dlp remote component, for example `ejs:github`. |
-| `--sleep-interval SECONDS` | float | `2.0` | Pause between two videos in a batch. `0` disables the pause. Negative values are treated as `0`. |
-| `--allow-duplicates` | flag | off | Process a URL again when it appears more than once. |
-| `--help` | flag | - | Print all options and the examples block. |
+| Flag                             | Type                | Default                         | Behaviour                                                                                                                                                                                          |
+| :------------------------------- | :------------------ | :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `URL` (positional)               | one or more strings | none                            | Links to download. Quotes are optional. Duplicates are dropped unless `--allow-duplicates` is set. A run with no URL prints the usage panel and exits with code 1.                                 |
+| `--cookies-from-browser BROWSER` | string              | none                            | Read cookies from a browser profile: `firefox`, `brave`, `chrome`, `edge`, `chromium`, `opera`, `safari`, `vivaldi`, `whale`. Needs a closed browser on Chromium-based builds, or use `--cookies`. |
+| `--cookies FILE`                 | path                | none                            | Use a Netscape-format `cookies.txt`. It wins over `--cookies-from-browser` when both are given.                                                                                                    |
+| `--js-runtimes RUNTIME[:PATH]`   | string, repeatable  | auto-detect `deno`, then `node` | Name the JS runtime for YouTube challenge solving. `node:C:\path\node.exe` sets an explicit binary. No detection and no flag prints a tip and continues.                                           |
+| `--remote-components COMPONENT`  | string, repeatable  | none                            | Pass a yt-dlp remote component, for example `ejs:github`.                                                                                                                                          |
+| `--sleep-interval SECONDS`       | float               | `2.0`                           | Pause between two videos in a batch. `0` disables the pause. Negative values are treated as `0`.                                                                                                   |
+| `--allow-duplicates`             | flag                | off                             | Process a URL again when it appears more than once.                                                                                                                                                |
+| `--help`                         | flag                | -                               | Print all options and the examples block.                                                                                                                                                          |
 
 Exit codes:
 
-| Code | Meaning |
-| :-- | :--- |
-| `0` | Every URL produced an MP3. |
-| `1` | At least one URL failed, no URL was given, or a prerequisite check failed (FFmpeg, output folder). |
-| `130` | Stopped with Ctrl+C. Files already saved stay in `downloads/`. |
+| Code  | Meaning                                                                                            |
+| :---- | :------------------------------------------------------------------------------------------------- |
+| `0`   | Every URL produced an MP3.                                                                         |
+| `1`   | At least one URL failed, no URL was given, or a prerequisite check failed (FFmpeg, output folder). |
+| `130` | Stopped with Ctrl+C. Files already saved stay in `downloads/`.                                     |
 
 ## Cookies and Windows troubleshooting
 
@@ -339,19 +289,19 @@ of git, and delete it when you no longer need it.
 The script prints one tip per cause per run. This table repeats those tips and adds the
 reason behind each one.
 
-| Error signature in the output | Cause | Fix |
-| :--- | :--- | :--- |
-| `Could not copy Chrome cookie database` | The browser holds its cookie database open. | Close every window and background process of that browser, or export `cookies.txt` and use `--cookies`. |
-| `Failed to decrypt with DPAPI` | Windows cookie encryption could not be read with your profile key. | Export `cookies.txt` from a Private window and use `--cookies cookies.txt`, or switch to `--cookies-from-browser firefox`. |
-| `cookies.txt` missing, unreadable, or not Netscape format | Wrong path, expired export, or an HTML/JSON file. | Re-export in Netscape format, check the path, and confirm the file starts with `# Netscape HTTP Cookie File`. |
-| `Requested format is not available` / `No downloadable audio stream` | YouTube changed its player or signature challenge, or the stream needs a JS runtime. | Update yt-dlp (`py -m pip install -U "yt-dlp[default]"`), install `deno` or `node`, or add `--remote-components ejs:github`. |
-| `Sign in to confirm you're not a bot`, `HTTP Error 403`, `Forbidden` | Rate limit, IP reputation, or an age/session check. | Use `--cookies cookies.txt`, raise `--sleep-interval`, or add `--remote-components ejs:github`. HTTP 403 stream errors already trigger the automatic player-client retries. |
-| `This video is unavailable`, `Private video`, `Unsupported URL`, `is not a valid URL` | The link is dead, private, members-only, or not a YouTube link. | Check the link in a browser. For private or members-only videos, use cookies from an account that can play them. |
-| `timed out`, `Temporary failure in name resolution`, `HTTP Error 429`, `HTTP Error 5xx` | Network problem, DNS failure, or a rate limit. | Check the connection, raise `--sleep-interval`, and re-run the failed URLs later. |
-| `Conversion to MP3 failed`, `empty file`, postprocessing error | FFmpeg failed, or the disk is full. | Run `ffmpeg -version`, free disk space, and make sure `downloads/` is writable. |
-| `FFmpeg not found` before any download | FFmpeg is not on `PATH`. | Install it (`winget install Gyan.FFmpeg`), then open a new terminal. |
-| `Could not create the output folder` | No permission, or a file named `downloads` already exists. | Fix the permissions, remove the blocking file, then retry. |
-| `No JavaScript runtime (deno or node) was found on PATH` | Neither runtime is installed. | Install Deno or Node, or pass `--js-runtimes node`. The run continues, but some streams may fail. |
+| Error signature in the output                                                           | Cause                                                                                | Fix                                                                                                                                                                         |
+| :-------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Could not copy Chrome cookie database`                                                 | The browser holds its cookie database open.                                          | Close every window and background process of that browser, or export `cookies.txt` and use `--cookies`.                                                                     |
+| `Failed to decrypt with DPAPI`                                                          | Windows cookie encryption could not be read with your profile key.                   | Export `cookies.txt` from a Private window and use `--cookies cookies.txt`, or switch to `--cookies-from-browser firefox`.                                                  |
+| `cookies.txt` missing, unreadable, or not Netscape format                               | Wrong path, expired export, or an HTML/JSON file.                                    | Re-export in Netscape format, check the path, and confirm the file starts with `# Netscape HTTP Cookie File`.                                                               |
+| `Requested format is not available` / `No downloadable audio stream`                    | YouTube changed its player or signature challenge, or the stream needs a JS runtime. | Update yt-dlp (`py -m pip install -U "yt-dlp[default]"`), install `deno` or `node`, or add `--remote-components ejs:github`.                                                |
+| `Sign in to confirm you're not a bot`, `HTTP Error 403`, `Forbidden`                    | Rate limit, IP reputation, or an age/session check.                                  | Use `--cookies cookies.txt`, raise `--sleep-interval`, or add `--remote-components ejs:github`. HTTP 403 stream errors already trigger the automatic player-client retries. |
+| `This video is unavailable`, `Private video`, `Unsupported URL`, `is not a valid URL`   | The link is dead, private, members-only, or not a YouTube link.                      | Check the link in a browser. For private or members-only videos, use cookies from an account that can play them.                                                            |
+| `timed out`, `Temporary failure in name resolution`, `HTTP Error 429`, `HTTP Error 5xx` | Network problem, DNS failure, or a rate limit.                                       | Check the connection, raise `--sleep-interval`, and re-run the failed URLs later.                                                                                           |
+| `Conversion to MP3 failed`, `empty file`, postprocessing error                          | FFmpeg failed, or the disk is full.                                                  | Run `ffmpeg -version`, free disk space, and make sure `downloads/` is writable.                                                                                             |
+| `FFmpeg not found` before any download                                                  | FFmpeg is not on `PATH`.                                                             | Install it (`winget install Gyan.FFmpeg`), then open a new terminal.                                                                                                        |
+| `Could not create the output folder`                                                    | No permission, or a file named `downloads` already exists.                           | Fix the permissions, remove the blocking file, then retry.                                                                                                                  |
+| `No JavaScript runtime (deno or node) was found on PATH`                                | Neither runtime is installed.                                                        | Install Deno or Node, or pass `--js-runtimes node`. The run continues, but some streams may fail.                                                                           |
 
 None of these print a traceback. A per-URL failure becomes a short panel with "What
 happened" and "What to do", followed by the tip line.
@@ -361,7 +311,7 @@ happened" and "What to do", followed by the tip line.
 ### Where files go
 
 ```text
-project/
+Yt2Mp3/
   yt2mp3.py
   requirements.txt
   downloads/
@@ -379,12 +329,12 @@ link was a duplicate.
 
 ### How titles become file names
 
-| Input title | Saved name |
-| :--- | :--- |
-| `Song: Live / 2024` | `Song_ Live _ 2024.mp3` |
-| `  spaced   out  ` | `spaced out.mp3` |
-| Title longer than 120 bytes | cut at 120 bytes, trailing dots and spaces removed |
-| Empty after cleaning, or no title | `untitled_audio.mp3` |
+| Input title                       | Saved name                                         |
+| :-------------------------------- | :------------------------------------------------- |
+| `Song: Live / 2024`               | `Song_ Live _ 2024.mp3`                            |
+| `  spaced   out  `                | `spaced out.mp3`                                   |
+| Title longer than 120 bytes       | cut at 120 bytes, trailing dots and spaces removed |
+| Empty after cleaning, or no title | `untitled_audio.mp3`                               |
 
 Forbidden characters (`/ \ : * ? " < > |`) become `_`. Control characters are removed.
 Windows-safe mode is on when you run on Windows.
@@ -432,12 +382,11 @@ stream, and a video-only source still converts, just with the audio track.
 
 ## Files in this project
 
-| File | Purpose |
-| :--- | :--- |
-| `yt2mp3.py` | The whole tool: CLI, prerequisite checks, download, display. |
-| `requirements.txt` | Two runtime packages: `rich` and `yt-dlp[default]`. |
-| `README-yt2mp3.md` | This file. Rename it to `README.md` beside `yt2mp3.py`. |
-| `docs/yt2mp3-demo.gif` | Optional terminal recording, referenced above. |
+| File               | Purpose                                                      |
+| :----------------- | :----------------------------------------------------------- |
+| `yt2mp3.py`        | The whole tool: CLI, prerequisite checks, download, display. |
+| `requirements.txt` | Two runtime packages: `rich` and `yt-dlp[default]`.          |
+| `README-yt2mp3.md` | This file. Rename it to `README.md` beside `yt2mp3.py`.      |
 
 ## Checks before you share a change
 
