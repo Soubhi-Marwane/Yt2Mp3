@@ -1,0 +1,3 @@
+# Runtime packages for yt2mp3.py
+rich>=13.7
+yt-dlp[default]>=2024.1.1
